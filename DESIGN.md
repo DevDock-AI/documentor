@@ -12,7 +12,7 @@ snapshot ─┬─ unchanged ─► reuse ────────────�
                                   ▲──────── correct ◄─── a failed check
 ```
 
-[docs/workflow.html](docs/workflow.html) has every step with its rules and prompts. Both come from one table, [steps.py](src/documentor/steps.py). `correct` sends each failure to the step that owns it: a contract or one section. After three rounds, or when the same failures repeat, unproven sentences are removed; if that is not possible the run is blocked and the repository stays as it was.
+[The workflow page](https://devdock-ai.github.io/documentor/docs/workflow.html) has every step with its rules and prompts. Both come from one table, [steps.py](src/documentor/steps.py). `correct` sends each failure to the step that owns it: a contract or one section. After three rounds, or when the same failures repeat, unproven sentences are removed; if that is not possible the run is blocked and the repository stays as it was.
 
 | Role | Default model | Job |
 | --- | --- | --- |

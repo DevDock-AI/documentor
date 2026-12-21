@@ -48,7 +48,7 @@ A project that already has an OpenAPI file keeps it. The run compares it with th
 
 ## See how it works
 
-Open [docs/workflow.html](docs/workflow.html) in a browser. It lists the steps in order and explains what happens on failure and what a contract is. For each step it shows input, output, when it stops the run, retries, tools, where it goes next, the rules that code enforces, the exact prompts, and the model and effort. The graph that runs and this page come from one table, [steps.py](src/documentor/steps.py). After changing prompts or `.env`, rebuild the page with `uv run documentor explain`.
+Open [the workflow page](https://devdock-ai.github.io/documentor/docs/workflow.html) ([docs/workflow.html](docs/workflow.html) in a clone). It lists the steps in order and explains what happens on failure and what a contract is. For each step it shows input, output, when it stops the run, retries, tools, where it goes next, the rules that code enforces, the exact prompts, and the model and effort. The graph that runs and this page come from one table, [steps.py](src/documentor/steps.py). After changing prompts or `.env`, rebuild the page with `uv run documentor explain`.
 
 ## Continue or repeat a run
 
@@ -114,7 +114,7 @@ Source code is sent to the configured provider. Files such as `.env` are not rea
 
 ## Example run
 
-[examples/catalog-poc](examples/catalog-poc) holds one run from scratch with the default models: the trace viewer, the raw trace and the patch on top of commit `0538694`. It passed in 162 seconds: 18 model calls (14 Sonnet, 4 Opus), 232,707 tokens, $0.96, 4 corrections, no failed calls and no known gaps. With `--model haiku` a run took 223 seconds and $0.06.
+[examples/catalog-poc](examples/catalog-poc) holds one run from scratch with the default models: the [trace viewer](https://devdock-ai.github.io/documentor/examples/catalog-poc/index.html), the raw trace and the patch on top of commit `0538694`. It passed in 162 seconds: 18 model calls (14 Sonnet, 4 Opus), 232,707 tokens, $0.96, 4 corrections, no failed calls and no known gaps. With `--model haiku` a run took 223 seconds and $0.06.
 
 ## Other projects
 
