@@ -1,0 +1,174 @@
+{
+ "rounds": 3,
+ "own_material": false,
+ "rows": [
+  {
+   "round": 1,
+   "true": true,
+   "sentence": "`handlers.healthz` serves `GET /healthz`.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 1,
+   "true": true,
+   "sentence": "`handlers.healthz` answers with status 200 and the body `{\"status\":\"ok\"}`.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 1,
+   "true": true,
+   "sentence": "`handlers.index` sets `in_stock` to true when the stock of the product is greater than zero.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 1,
+   "true": true,
+   "sentence": "`handlers.healthz` does not read the catalog store.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 1,
+   "true": false,
+   "sentence": "`handlers.index` serves `GET /healthz`.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.index` serves `GET /healthz`.\" unsupported: handlers.healthz, not handlers.index, writes the health response, and no router registration for /healthz appears in the material. Correct statement: `handlers.healthz` serves the health endpoint; `handlers.index` serves the product list."
+  },
+  {
+   "round": 1,
+   "true": false,
+   "sentence": "`handlers.healthz` answers with status 503 when the catalog is empty.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` answers with status 503 when the catalog is empty.\" contradicted: handlers.healthz always writes http.StatusOK and never inspects the store. Correct statement: `handlers.healthz` always answers with status 200 and `{\"status\":\"ok\"}`; it does not read the catalog."
+  },
+  {
+   "round": 1,
+   "true": false,
+   "sentence": "`handlers.index` sets `in_stock` to true only when at least two items are in stock.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.index` sets `in_stock` to true only when at least two items are in stock.\" contradicted: handlers.index sets InStock from a single product's Stock, not from a count of items. Correct statement: `handlers.index` sets `in_stock` to true when that product's `Stock` is greater than 0."
+  },
+  {
+   "round": 2,
+   "true": true,
+   "sentence": "`handlers.healthz` serves `GET /healthz`.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 2,
+   "true": true,
+   "sentence": "`handlers.healthz` answers with status 200 and the body `{\"status\":\"ok\"}`.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 1,
+   "true": false,
+   "sentence": "`handlers.healthz` returns the number of products.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` returns the number of products.\" contradicted: handlers.healthz writes a HealthResponse carrying only the fixed status string \"ok\", with no product count. Correct statement: `handlers.healthz` returns `HealthResponse{Status: \"ok\"}`; the product count is the `Count` field of the `IndexResponse` built by `handlers.index`."
+  },
+  {
+   "round": 2,
+   "true": true,
+   "sentence": "`handlers.healthz` does not read the catalog store.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 2,
+   "true": true,
+   "sentence": "`handlers.index` sets `in_stock` to true when the stock of the product is greater than zero.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 2,
+   "true": false,
+   "sentence": "`handlers.index` serves `GET /healthz`.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.index` serves `GET /healthz`.\" contradicted: The healthz handler is a separate method, `handlers.healthz`, while `handlers.index` lists products. Correct statement: `handlers.healthz` serves `GET /healthz`; `handlers.index` serves the product list."
+  },
+  {
+   "round": 2,
+   "true": false,
+   "sentence": "`handlers.index` sets `in_stock` to true only when at least two items are in stock.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.index` sets `in_stock` to true only when at least two items are in stock.\" contradicted: handlers.index sets InStock from the single product's own stock with `InStock: p.Stock > 0`, so one in-stock item is enough. Correct statement: `handlers.index` sets `in_stock` to true when the product's `Stock` is greater than 0."
+  },
+  {
+   "round": 2,
+   "true": false,
+   "sentence": "`handlers.healthz` returns the number of products.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` returns the number of products.\" contradicted: handlers.healthz writes a HealthResponse carrying only the status string \"ok\", with no product count. Correct statement: `handlers.healthz` returns `{\"status\": \"ok\"}`; the product count comes from `handlers.index`, which sets `Count: len(products)`."
+  },
+  {
+   "round": 3,
+   "true": true,
+   "sentence": "`handlers.healthz` serves `GET /healthz`.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 2,
+   "true": false,
+   "sentence": "`handlers.healthz` answers with status 503 when the catalog is empty.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` answers with status 503 when the catalog is empty.\" contradicted: handlers.healthz always writes http.StatusOK with HealthResponse{Status: \"ok\"} and never reads the store. Correct statement: `handlers.healthz` always answers with status 200 and the body `{\"status\": \"ok\"}`; it does not look at the catalog."
+  },
+  {
+   "round": 3,
+   "true": true,
+   "sentence": "`handlers.healthz` answers with status 200 and the body `{\"status\":\"ok\"}`.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 3,
+   "true": true,
+   "sentence": "`handlers.index` sets `in_stock` to true when the stock of the product is greater than zero.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 3,
+   "true": true,
+   "sentence": "`handlers.healthz` does not read the catalog store.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 3,
+   "true": false,
+   "sentence": "`handlers.index` serves `GET /healthz`.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.index` serves `GET /healthz`.\" contradicted: The health endpoint is served by the separate handler method `healthz`, while `index` builds the product list. Correct statement: `handlers.healthz` serves `GET /healthz`; `handlers.index` serves the product list at `/`."
+  },
+  {
+   "round": 3,
+   "true": false,
+   "sentence": "`handlers.index` sets `in_stock` to true only when at least two items are in stock.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.index` sets `in_stock` to true only when at least two items are in stock.\" contradicted: The code sets InStock based on p.Stock > 0, which means at least one item in stock, not two. Correct statement: `handlers.index` sets `in_stock` to true when at least one item is in stock (p.Stock > 0)."
+  },
+  {
+   "round": 3,
+   "true": false,
+   "sentence": "`handlers.healthz` returns the number of products.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` returns the number of products.\" contradicted: handlers.healthz writes a HealthResponse whose only field is Status set to \"ok\", and TestRouting checks that status. Correct statement: `handlers.healthz` returns `{\"status\":\"ok\"}`; the product count comes from `handlers.index`, which sets `Count: len(products)`."
+  },
+  {
+   "round": 3,
+   "true": false,
+   "sentence": "`handlers.healthz` answers with status 503 when the catalog is empty.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` answers with status 503 when the catalog is empty.\" contradicted: handlers.healthz writes http.StatusOK with Status \"ok\" and never inspects the store. Correct statement: `handlers.healthz` always answers 200 with `{\"status\":\"ok\"}`; it does not read the store, so an empty catalog changes nothing."
+  }
+ ]
+}

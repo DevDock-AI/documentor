@@ -1,0 +1,199 @@
+[
+ {
+  "scenario": "Fresh run",
+  "expected": "passes, everything written",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 194.1,
+  "calls": 13,
+  "cache_hits": 0,
+  "tokens": 120623,
+  "cost_usd": null,
+  "corrections": 1,
+  "files_changed": 26,
+  "asked": [
+   "contract GET /healthz",
+   "contract GET /",
+   "contract GET /products/{id}",
+   "correct GET /products/{id}",
+   "section overview",
+   "section architecture",
+   "section rules",
+   "section errors",
+   "section operations",
+   "section change",
+   "section change",
+   "review overview, architecture, errors, operations",
+   "review op:GET /, op:GET /healthz, op:GET /products/{id}, rules, change"
+  ],
+  "checks": {
+   "passed": 22,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "Identical rerun",
+  "expected": "passes, no calls, no changes",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 12.0,
+  "calls": 0,
+  "cache_hits": 0,
+  "tokens": 0,
+  "cost_usd": 0,
+  "corrections": 0,
+  "files_changed": 0,
+  "asked": [],
+  "checks": {
+   "passed": 18,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "Corrupted cache",
+  "expected": "asks again only for the damaged answer, or for nothing if it is not needed",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 41.2,
+  "calls": 2,
+  "cache_hits": 10,
+  "tokens": 28882,
+  "cost_usd": null,
+  "corrections": 1,
+  "files_changed": 5,
+  "asked": [
+   "section errors",
+   "review overview, architecture, errors, operations"
+  ],
+  "checks": {
+   "passed": 22,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "Interrupted while writing",
+  "expected": "project exactly as before",
+  "as_expected": true,
+  "status": "interrupted",
+  "why": "interrupted by the user",
+  "seconds": 15.1,
+  "calls": 0,
+  "cache_hits": 12,
+  "tokens": 0,
+  "cost_usd": 0,
+  "corrections": 1,
+  "files_changed": 0,
+  "asked": [],
+  "checks": {
+   "passed": 22,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "Same command after it",
+  "expected": "passes, stored answers are used",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 14.8,
+  "calls": 0,
+  "cache_hits": 12,
+  "tokens": 0,
+  "cost_usd": 0,
+  "corrections": 1,
+  "files_changed": 26,
+  "asked": [],
+  "checks": {
+   "passed": 22,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "New query parameter",
+  "expected": "`limit` documented, other contracts reused",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 153.2,
+  "calls": 9,
+  "cache_hits": 4,
+  "tokens": 122318,
+  "cost_usd": null,
+  "corrections": 1,
+  "files_changed": 16,
+  "asked": [
+   "contract GET /",
+   "section architecture",
+   "section overview",
+   "section rules",
+   "section errors",
+   "section change",
+   "section errors with more evidence",
+   "review overview, architecture, errors, operations",
+   "review op:GET /, op:GET /healthz, op:GET /products/{id}, rules, change"
+  ],
+  "checks": {
+   "passed": 22,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "New response field",
+  "expected": "`products` documented, product contract reused",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 115.6,
+  "calls": 9,
+  "cache_hits": 6,
+  "tokens": 112557,
+  "cost_usd": null,
+  "corrections": 3,
+  "files_changed": 15,
+  "asked": [
+   "contract GET /healthz",
+   "section overview",
+   "section architecture",
+   "section errors",
+   "review overview, architecture, errors, operations",
+   "review op:GET /, op:GET /healthz, op:GET /products/{id}, rules, change",
+   "correct section architecture",
+   "correct section errors",
+   "review architecture, errors"
+  ],
+  "checks": {
+   "passed": 22,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "Broken source",
+  "expected": "blocked before any call, nothing written",
+  "as_expected": true,
+  "status": "blocked",
+  "why": "the original project does not pass its own checks, so nothing was generated and no model was called: go build: # catalog/internal/httpapi\ninternal/httpapi/handlers.go:89:7: syntax error: unexpected := in argument list; possibly missing comma or )\ninternal/httpapi/handlers.go:95:12: syntax error: une",
+  "seconds": 8.8,
+  "calls": 0,
+  "cache_hits": 0,
+  "tokens": 0,
+  "cost_usd": 0,
+  "corrections": 0,
+  "files_changed": 0,
+  "asked": [],
+  "checks": {
+   "passed": 0,
+   "failed": 3,
+   "unverified": 0
+  }
+ }
+]

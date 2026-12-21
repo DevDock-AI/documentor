@@ -1,0 +1,25 @@
+[project]
+name = "documentor"
+version = "2.0.0"
+description = "An agentic workflow that documents a service and proves the result against its code"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+  "langgraph==1.3.3",
+  "graphifyy==0.9.130",
+  "httpx>=0.27",
+  "jsonschema>=4.23",
+  "pyyaml>=6",
+  "python-dotenv>=1",
+]
+[project.scripts]
+documentor = "documentor.cli:main"
+[dependency-groups]
+dev = ["pytest>=8"]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.hatch.build.targets.wheel]
+packages = ["src/documentor"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

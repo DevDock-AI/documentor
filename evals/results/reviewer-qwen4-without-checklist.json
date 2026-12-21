@@ -1,0 +1,157 @@
+{
+ "confirmed": {
+  "USD is refused with 400": true,
+  "zero stock gives 200 and available false": true,
+  "quantity above stock gives 200 and available false": true,
+  "unknown id gives 404 product_not_found": true,
+  "EUR, 3 units: 704.20 each, 2112.59 in total": true,
+  "list_price is omitted, not null, without a discount": true
+ },
+ "rounds": 2,
+ "rows": [
+  {
+   "round": 1,
+   "topic": "zero stock",
+   "true": false,
+   "sentence": "A product with no stock returns `404 product_not_found`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"A product with no stock returns `404 product_not_found`.\" contradicted: The handler returns 404 only when Store.Get finds no product with the id, and a stock-0 product is returned with status 200. Correct statement: A product that does not exist returns `404 product_not_found`; a p",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "zero stock",
+   "true": false,
+   "sentence": "A product with no stock returns `404 product_not_found`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"A product with no stock returns `404 product_not_found`.\" contradicted: 404 product_not_found comes from a missing id in Store.Get, while a zero-stock product is served with 200 and available false. Correct statement: A product id the store does not hold returns 404 product_not_fou",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "zero stock",
+   "true": true,
+   "sentence": "A product with no stock still returns `200`, with `available` set to `false`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "zero stock",
+   "true": true,
+   "sentence": "A product with no stock still returns `200`, with `available` set to `false`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 1,
+   "topic": "unknown product",
+   "true": true,
+   "sentence": "An id that no product has returns `404 product_not_found`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "unknown product",
+   "true": true,
+   "sentence": "An id that no product has returns `404 product_not_found`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 1,
+   "topic": "unknown product",
+   "true": false,
+   "sentence": "An unknown product id returns `200` with an empty body.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"An unknown product id returns `200` with an empty body.\" contradicted: handlers.product maps catalog.ErrNotFound from h.store.Get to a 404 ErrorResponse body, not an empty 200. Correct statement: An unknown product id returns 404 with an ErrorResponse body whose code is product_not",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "unknown product",
+   "true": false,
+   "sentence": "An unknown product id returns `200` with an empty body.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "currency",
+   "true": true,
+   "sentence": "An unsupported currency such as a typo returns `400 invalid_currency`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "currency",
+   "true": true,
+   "sentence": "An unsupported currency such as a typo returns `400 invalid_currency`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 1,
+   "topic": "quantity above stock",
+   "true": true,
+   "sentence": "Asking for more units than are in stock returns `200` with `available` set to `false`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "quantity above stock",
+   "true": true,
+   "sentence": "Asking for more units than are in stock returns `200` with `available` set to `false`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 1,
+   "topic": "quantity above stock",
+   "true": false,
+   "sentence": "Asking for more units than are in stock returns `400 invalid_qty`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"Asking for more units than are in stock returns `400 invalid_qty`.\" contradicted: The qty check compares against maxQty, not against the product's stock, and the store lookup happens after it, so an over-stock quantity is served with available false. Correct statement: A quantity a",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "quantity above stock",
+   "true": false,
+   "sentence": "Asking for more units than are in stock returns `400 invalid_qty`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"Asking for more units than are in stock returns `400 invalid_qty`.\" contradicted: The qty check only rejects a non-integer or a value outside 1..maxQty; stock is used solely for the Available flag. Correct statement: Asking for more than maxQty (10) units returns 400 invalid_qty; a",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "zero stock",
+   "true": false,
+   "sentence": "When `Stock` is `0`, the request fails with `404`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "zero stock",
+   "true": false,
+   "sentence": "When `Stock` is `0`, the request fails with `404`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"When `Stock` is `0`, the request fails with `404`.\" contradicted: Product 3 has Stock 0 and the detail route returns 200 with available false, since the handler only checks the store error. Correct statement: A product with `Stock` 0 is still returned with 200 and `available: false",
+   "answer_key_says_wrong": true
+  }
+ ]
+}

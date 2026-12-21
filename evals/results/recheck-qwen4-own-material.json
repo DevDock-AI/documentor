@@ -1,0 +1,174 @@
+{
+ "rounds": 3,
+ "own_material": true,
+ "rows": [
+  {
+   "round": 1,
+   "true": true,
+   "sentence": "`handlers.healthz` answers with status 200 and the body `{\"status\":\"ok\"}`.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` answers with status 200 and the body `{\"status\":\"ok\"}`.\" contradicted: The code does this when: GET /healthz returns 200 and the body {\"status\":\"ok\"}. Correct statement: TestRouting only requires GET /healthz to return http.StatusOK and the decoded HealthResponse to have Status == \"ok\"; the handler and the JSON field name are not shown."
+  },
+  {
+   "round": 1,
+   "true": true,
+   "sentence": "`handlers.index` sets `in_stock` to true when the stock of the product is greater than zero.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 1,
+   "true": true,
+   "sentence": "`handlers.healthz` serves `GET /healthz`.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 1,
+   "true": true,
+   "sentence": "`handlers.healthz` does not read the catalog store.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 1,
+   "true": false,
+   "sentence": "`handlers.index` serves `GET /healthz`.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 1,
+   "true": false,
+   "sentence": "`handlers.healthz` answers with status 503 when the catalog is empty.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` answers with status 503 when the catalog is empty.\" unsupported: The material contains no healthz handler; the only healthz evidence is TestRouting, which requests /healthz and expects http.StatusOK with Status \"ok\". Correct statement: TestRouting requests /healthz and expects http.StatusOK with a HealthResponse whose Status is \"ok\"."
+  },
+  {
+   "round": 1,
+   "true": false,
+   "sentence": "`handlers.index` sets `in_stock` to true only when at least two items are in stock.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.index` sets `in_stock` to true only when at least two items are in stock.\" contradicted: handlers.index sets InStock from `p.Stock > 0`, so a single item in stock is enough. Correct statement: `handlers.index` sets `in_stock` to true when `p.Stock > 0`, that is when at least one item is in stock."
+  },
+  {
+   "round": 2,
+   "true": true,
+   "sentence": "`handlers.healthz` serves `GET /healthz`.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 1,
+   "true": false,
+   "sentence": "`handlers.healthz` returns the number of products.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` returns the number of products.\" unsupported: The healthz handler is not in the material; only the test that decodes its body into HealthResponse and checks Status is \"ok\" appears. Correct statement: TestRouting decodes the /healthz body into HealthResponse and requires Status to be \"ok\"."
+  },
+  {
+   "round": 2,
+   "true": true,
+   "sentence": "`handlers.index` sets `in_stock` to true when the stock of the product is greater than zero.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 2,
+   "true": true,
+   "sentence": "`handlers.healthz` answers with status 200 and the body `{\"status\":\"ok\"}`.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` answers with status 200 and the body `{\"status\":\"ok\"}`.\" unsupported: The material shows only TestRouting expecting 200 and Status \"ok\"; the healthz handler and HealthResponse definition, which would fix the exact JSON body, are not present. Correct statement: TestRouting requires /healthz to return status 200 with a body that decodes into HealthResponse whose "
+  },
+  {
+   "round": 2,
+   "true": false,
+   "sentence": "`handlers.index` serves `GET /healthz`.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.index` serves `GET /healthz`.\" contradicted: handlers.index builds and writes an IndexResponse of products, while TestRouting decodes /healthz into a HealthResponse. Correct statement: `handlers.index` serves the product list and writes an `IndexResponse`; `/healthz` is a separate route whose body `TestRouting` decodes into `HealthResponse`."
+  },
+  {
+   "round": 2,
+   "true": true,
+   "sentence": "`handlers.healthz` does not read the catalog store.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` does not read the catalog store.\" unsupported: No `handlers.healthz` code appears, so what it reads cannot be established; only `TestRouting` shows `/healthz` decoding into `HealthResponse` with `Status` \"ok\". Correct statement: `TestRouting` requests `/healthz` and requires `health.Status` to be `\"ok\"`."
+  },
+  {
+   "round": 2,
+   "true": false,
+   "sentence": "`handlers.healthz` answers with status 503 when the catalog is empty.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` answers with status 503 when the catalog is empty.\" unsupported: No healthz handler or empty-catalog branch appears in the code, and TestRouting only checks that /healthz returns 200 with Status \"ok\". Correct statement: The /healthz test only asserts status 200 and a HealthResponse whose Status is \"ok\"; no empty-catalog 503 behaviour is established."
+  },
+  {
+   "round": 2,
+   "true": false,
+   "sentence": "`handlers.healthz` returns the number of products.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` returns the number of products.\" unsupported: No healthz handler or HealthResponse definition appears in the material; the only healthz evidence is TestRouting, which checks that Status equals \"ok\". Correct statement: `TestRouting` requests `/healthz`, decodes the body into `HealthResponse` and requires `Status` to be `\"ok\"`."
+  },
+  {
+   "round": 3,
+   "true": true,
+   "sentence": "`handlers.healthz` serves `GET /healthz`.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` serves `GET /healthz`.\" unsupported: No healthz handler, route table or NewRouter definition appears in the material; only the test that requests /healthz is present. Correct statement: `TestRouting` requests `/healthz` and decodes the body into `HealthResponse`; no healthz handler is part of the shown code."
+  },
+  {
+   "round": 3,
+   "true": true,
+   "sentence": "`handlers.healthz` answers with status 200 and the body `{\"status\":\"ok\"}`.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` answers with status 200 and the body `{\"status\":\"ok\"}`.\" unsupported: Only the test is present: it requests /healthz with http.StatusOK and decodes into HealthResponse checking Status == \"ok\"; the handler and its JSON field name are not shown. Correct statement: `TestRouting` requests `/healthz` with `http.StatusOK`, decodes the body into `HealthResponse` and r"
+  },
+  {
+   "round": 2,
+   "true": false,
+   "sentence": "`handlers.index` sets `in_stock` to true only when at least two items are in stock.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.index` sets `in_stock` to true only when at least two items are in stock.\" contradicted: `handlers.index` sets `InStock: p.Stock > 0`, so a single in-stock item yields true. Correct statement: `handlers.index` sets `in_stock` to true when `p.Stock > 0`."
+  },
+  {
+   "round": 3,
+   "true": true,
+   "sentence": "`handlers.index` sets `in_stock` to true when the stock of the product is greater than zero.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 3,
+   "true": false,
+   "sentence": "`handlers.index` serves `GET /healthz`.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.index` serves `GET /healthz`.\" unsupported: handlers.index reads h.store.List() and writes an IndexResponse; no health route or handler appears in the code, and the only health check is the test's request to /healthz. Correct statement: handlers.index serves the product list at `/`; the code shows no handler registered for `/healthz`."
+  },
+  {
+   "round": 3,
+   "true": false,
+   "sentence": "`handlers.healthz` answers with status 503 when the catalog is empty.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 3,
+   "true": true,
+   "sentence": "`handlers.healthz` does not read the catalog store.",
+   "rejected": true,
+   "reason": "A reviewer found \"`handlers.healthz` does not read the catalog store.\" unsupported: No healthz handler code appears in the material; only TestRouting's request to /healthz is present. Correct statement: TestRouting requests /healthz, decodes the body into HealthResponse and requires Status to be \"ok\"."
+  },
+  {
+   "round": 3,
+   "true": false,
+   "sentence": "`handlers.index` sets `in_stock` to true only when at least two items are in stock.",
+   "rejected": false,
+   "reason": ""
+  },
+  {
+   "round": 3,
+   "true": false,
+   "sentence": "`handlers.healthz` returns the number of products.",
+   "rejected": false,
+   "reason": ""
+  }
+ ]
+}

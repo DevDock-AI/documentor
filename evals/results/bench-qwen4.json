@@ -1,0 +1,464 @@
+[
+ {
+  "scenario": "Fresh run",
+  "expected": "everything written",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 273.0,
+  "calls": 17,
+  "cache_hits": 0,
+  "tokens": 180902,
+  "cost_usd": null,
+  "corrections": 3,
+  "files_changed": 26,
+  "by_kind": {
+   "contract": {
+    "calls": 3,
+    "input": 4116,
+    "cached_input": 5217,
+    "output": 9963,
+    "retries": 0
+   },
+   "section": {
+    "calls": 6,
+    "input": 5223,
+    "cached_input": 25264,
+    "output": 32535,
+    "retries": 0
+   },
+   "correction": {
+    "calls": 3,
+    "input": 21945,
+    "cached_input": 2823,
+    "output": 10283,
+    "retries": 0
+   },
+   "review": {
+    "calls": 5,
+    "input": 31094,
+    "cached_input": 10967,
+    "output": 21472,
+    "retries": 1
+   }
+  },
+  "cache_misses": [],
+  "graph": {
+   "files": 10,
+   "ms": 542
+  },
+  "checks": {
+   "passed": 23,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "Identical rerun",
+  "expected": "no calls, no changes",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 11.9,
+  "calls": 0,
+  "cache_hits": 0,
+  "tokens": 0,
+  "cost_usd": 0,
+  "corrections": 0,
+  "files_changed": 0,
+  "by_kind": {},
+  "cache_misses": [],
+  "graph": null,
+  "checks": {
+   "passed": 19,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "Clean clone, stored answers",
+  "expected": "no calls, same files",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 15.4,
+  "calls": 0,
+  "cache_hits": 16,
+  "tokens": 0,
+  "cost_usd": 0,
+  "corrections": 3,
+  "files_changed": 26,
+  "by_kind": {},
+  "cache_misses": [],
+  "graph": null,
+  "checks": {
+   "passed": 23,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "Damaged stored answer",
+  "expected": "asked again, run passes",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 50.1,
+  "calls": 2,
+  "cache_hits": 12,
+  "tokens": 30328,
+  "cost_usd": null,
+  "corrections": 2,
+  "files_changed": 6,
+  "by_kind": {
+   "section": {
+    "calls": 1,
+    "input": 5234,
+    "cached_input": 941,
+    "output": 5123,
+    "retries": 0
+   },
+   "review": {
+    "calls": 1,
+    "input": 12144,
+    "cached_input": 1034,
+    "output": 5852,
+    "retries": 0
+   }
+  },
+  "cache_misses": [
+   {
+    "task": "section errors",
+    "because": "27 of 556 lines of the request are new"
+   },
+   {
+    "task": "review overview, architecture, errors, operations",
+    "because": "9 of 1079 lines of the request are new"
+   }
+  ],
+  "graph": null,
+  "checks": {
+   "passed": 23,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "Interrupted while writing",
+  "expected": "project exactly as before",
+  "as_expected": true,
+  "status": "interrupted",
+  "why": "interrupted by the user",
+  "seconds": 15.1,
+  "calls": 0,
+  "cache_hits": 16,
+  "tokens": 0,
+  "cost_usd": 0,
+  "corrections": 3,
+  "files_changed": 0,
+  "by_kind": {},
+  "cache_misses": [],
+  "graph": null,
+  "checks": {
+   "passed": 23,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "Same command after it",
+  "expected": "no calls, everything written",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 15.3,
+  "calls": 0,
+  "cache_hits": 16,
+  "tokens": 0,
+  "cost_usd": 0,
+  "corrections": 3,
+  "files_changed": 26,
+  "by_kind": {},
+  "cache_misses": [],
+  "graph": null,
+  "checks": {
+   "passed": 23,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "New query parameter",
+  "expected": "`limit` documented",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 249.8,
+  "calls": 19,
+  "cache_hits": 3,
+  "tokens": 192179,
+  "cost_usd": null,
+  "corrections": 5,
+  "files_changed": 16,
+  "by_kind": {
+   "contract": {
+    "calls": 1,
+    "input": 1619,
+    "cached_input": 1739,
+    "output": 2458,
+    "retries": 0
+   },
+   "section": {
+    "calls": 5,
+    "input": 31942,
+    "cached_input": 4705,
+    "output": 22668,
+    "retries": 0
+   },
+   "review": {
+    "calls": 8,
+    "input": 35119,
+    "cached_input": 18881,
+    "output": 27115,
+    "retries": 3
+   },
+   "correction": {
+    "calls": 5,
+    "input": 28916,
+    "cached_input": 6301,
+    "output": 10716,
+    "retries": 0
+   }
+  },
+  "cache_misses": [
+   {
+    "task": "contract GET /",
+    "because": "38 of 197 lines of the request are new"
+   },
+   {
+    "task": "section overview",
+    "because": "103 of 655 lines of the request are new"
+   },
+   {
+    "task": "section architecture",
+    "because": "76 of 644 lines of the request are new"
+   },
+   {
+    "task": "section errors",
+    "because": "82 of 608 lines of the request are new"
+   },
+   {
+    "task": "section rules",
+    "because": "112 of 742 lines of the request are new"
+   },
+   {
+    "task": "section change",
+    "because": "92 of 664 lines of the request are new"
+   },
+   {
+    "task": "review overview, architecture, errors, operations",
+    "because": "115 of 1176 lines of the request are new"
+   },
+   {
+    "task": "review op:GET /, op:GET /healthz, op:GET /products/{id}, rules, change",
+    "because": "110 of 1114 lines of the request are new"
+   },
+   {
+    "task": "review op:GET /, op:GET /healthz, op:GET /products/{id}, rules, change",
+    "because": "110 of 1114 lines of the request are new"
+   },
+   {
+    "task": "review op:GET /, op:GET /healthz, op:GET /products/{id}, rules, change",
+    "because": "110 of 1114 lines of the request are new"
+   },
+   {
+    "task": "correct GET /",
+    "because": "not asked in the first run"
+   },
+   {
+    "task": "correct GET /products/{id}",
+    "because": "not asked in the first run"
+   },
+   {
+    "task": "correct section rules",
+    "because": "120 of 810 lines of the request are new"
+   },
+   {
+    "task": "correct section architecture",
+    "because": "30 of 610 lines of the request are new"
+   },
+   {
+    "task": "review op:GET /, op:GET /products/{id}, rules",
+    "because": "not asked in the first run"
+   },
+   {
+    "task": "review architecture",
+    "because": "28 of 649 lines of the request are new"
+   },
+   {
+    "task": "review architecture",
+    "because": "28 of 649 lines of the request are new"
+   },
+   {
+    "task": "correct section architecture",
+    "because": "30 of 610 lines of the request are new"
+   },
+   {
+    "task": "review architecture",
+    "because": "28 of 649 lines of the request are new"
+   }
+  ],
+  "graph": {
+   "files": 10,
+   "ms": 566
+  },
+  "checks": {
+   "passed": 23,
+   "failed": 0,
+   "unverified": 0
+  },
+  "same_contract_as_clean_run": true,
+  "clean_run_tokens": 217987
+ },
+ {
+  "scenario": "New response field",
+  "expected": "`products` documented",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 118.1,
+  "calls": 10,
+  "cache_hits": 6,
+  "tokens": 77169,
+  "cost_usd": null,
+  "corrections": 2,
+  "files_changed": 15,
+  "by_kind": {
+   "contract": {
+    "calls": 1,
+    "input": 586,
+    "cached_input": 1739,
+    "output": 1010,
+    "retries": 0
+   },
+   "section": {
+    "calls": 3,
+    "input": 16651,
+    "cached_input": 2823,
+    "output": 10344,
+    "retries": 0
+   },
+   "review": {
+    "calls": 5,
+    "input": 13475,
+    "cached_input": 15290,
+    "output": 11828,
+    "retries": 2
+   },
+   "correction": {
+    "calls": 1,
+    "input": 1129,
+    "cached_input": 1739,
+    "output": 555,
+    "retries": 0
+   }
+  },
+  "cache_misses": [
+   {
+    "task": "contract GET /healthz",
+    "because": "16 of 76 lines of the request are new"
+   },
+   {
+    "task": "section overview",
+    "because": "48 of 605 lines of the request are new"
+   },
+   {
+    "task": "section architecture",
+    "because": "51 of 634 lines of the request are new"
+   },
+   {
+    "task": "section errors",
+    "because": "30 of 557 lines of the request are new"
+   },
+   {
+    "task": "review overview, architecture, errors, operations",
+    "because": "19 of 1078 lines of the request are new"
+   },
+   {
+    "task": "review op:GET /, op:GET /healthz, op:GET /products/{id}, rules, change",
+    "because": "5 of 1049 lines of the request are new"
+   },
+   {
+    "task": "review overview, architecture, errors, operations",
+    "because": "19 of 1078 lines of the request are new"
+   },
+   {
+    "task": "review op:GET /, op:GET /healthz, op:GET /products/{id}, rules, change",
+    "because": "5 of 1049 lines of the request are new"
+   },
+   {
+    "task": "correct GET /healthz",
+    "because": "not asked in the first run"
+   },
+   {
+    "task": "review op:GET /healthz",
+    "because": "not asked in the first run"
+   }
+  ],
+  "graph": {
+   "files": 10,
+   "ms": 566
+  },
+  "checks": {
+   "passed": 23,
+   "failed": 0,
+   "unverified": 0
+  },
+  "same_contract_as_clean_run": true,
+  "clean_run_tokens": 178880
+ },
+ {
+  "scenario": "Field removed again",
+  "expected": "no calls, back to the first files",
+  "as_expected": true,
+  "status": "passed",
+  "why": "",
+  "seconds": 15.3,
+  "calls": 0,
+  "cache_hits": 16,
+  "tokens": 0,
+  "cost_usd": 0,
+  "corrections": 3,
+  "files_changed": 15,
+  "by_kind": {},
+  "cache_misses": [],
+  "graph": null,
+  "checks": {
+   "passed": 23,
+   "failed": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "scenario": "Broken source",
+  "expected": "blocked, no calls, nothing written",
+  "as_expected": true,
+  "status": "blocked",
+  "why": "the original project does not pass its own checks, so nothing was generated and no model was called: go build: # catalog/internal/httpapi\ninternal/httpapi/handlers.go:81:7: syntax error: unexpected := in argument list; possibly missing comma or )\ninternal/httpapi/handlers.go:87:12: syntax error: une",
+  "seconds": 8.2,
+  "calls": 0,
+  "cache_hits": 0,
+  "tokens": 0,
+  "cost_usd": 0,
+  "corrections": 0,
+  "files_changed": 0,
+  "by_kind": {},
+  "cache_misses": [],
+  "graph": null,
+  "checks": {
+   "passed": 0,
+   "failed": 3,
+   "unverified": 0
+  }
+ }
+]

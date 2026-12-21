@@ -1,0 +1,319 @@
+{
+ "confirmed": {
+  "USD is refused with 400": true,
+  "zero stock gives 200 and available false": true,
+  "quantity above stock gives 200 and available false": true,
+  "unknown id gives 404 product_not_found": true,
+  "EUR, 3 units: 704.20 each, 2112.59 in total": true,
+  "list_price is omitted, not null, without a discount": true
+ },
+ "rounds": 2,
+ "rows": [
+  {
+   "round": 1,
+   "topic": "zero stock",
+   "true": false,
+   "sentence": "A product with no stock returns `404 product_not_found`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"A product with no stock returns `404 product_not_found`.\" contradicted: handlers.product only returns 404 when store.Get reports ErrNotFound, and the out-of-stock tee is fetched with 200 and stock 0. Correct statement: A product with no stock is returned with 200; zero stock only m",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "zero stock",
+   "true": false,
+   "sentence": "A product with no stock returns `404 product_not_found`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"A product with no stock returns `404 product_not_found`.\" contradicted: handlers.product returns the product whenever store.Get succeeds, and the seeded tee with Stock 0 is served with 200. Correct statement: A product with no stock is still returned with 200 (stock 0, available fa",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "zero stock",
+   "true": true,
+   "sentence": "A product with no stock still returns `200`, with `available` set to `false`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "zero stock",
+   "true": true,
+   "sentence": "A product with no stock still returns `200`, with `available` set to `false`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 1,
+   "topic": "unknown product",
+   "true": true,
+   "sentence": "An id that no product has returns `404 product_not_found`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "unknown product",
+   "true": true,
+   "sentence": "An id that no product has returns `404 product_not_found`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 1,
+   "topic": "unknown product",
+   "true": false,
+   "sentence": "An unknown product id returns `200` with an empty body.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"An unknown product id returns `200` with an empty body.\" contradicted: handlers.product answers a missing product with writeError and http.StatusNotFound plus an ErrorResponse body. Correct statement: An unknown product id returns 404 with an error body whose code is product_not_fo",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "unknown product",
+   "true": false,
+   "sentence": "An unknown product id returns `200` with an empty body.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"An unknown product id returns `200` with an empty body.\" contradicted: handlers.product turns catalog.ErrNotFound from store.Get into a 404 ErrorResponse, and the running service returns 404 product_not_found for an unknown id. Correct statement: An unknown product id returns 404 w",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "currency",
+   "true": true,
+   "sentence": "An unsupported currency such as a typo returns `400 invalid_currency`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "currency",
+   "true": true,
+   "sentence": "An unsupported currency such as a typo returns `400 invalid_currency`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 1,
+   "topic": "quantity above stock",
+   "true": true,
+   "sentence": "Asking for more units than are in stock returns `200` with `available` set to `false`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "quantity above stock",
+   "true": true,
+   "sentence": "Asking for more units than are in stock returns `200` with `available` set to `false`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 1,
+   "topic": "quantity above stock",
+   "true": false,
+   "sentence": "Asking for more units than are in stock returns `400 invalid_qty`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"Asking for more units than are in stock returns `400 invalid_qty`.\" contradicted: The qty check only tests the parse result and the 1..maxQty range, and GET /products/2?currency=EUR&qty=3 returns 200 with stock 3. Correct statement: Asking for more units than are in stock returns 2",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "quantity above stock",
+   "true": false,
+   "sentence": "Asking for more units than are in stock returns `400 invalid_qty`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"Asking for more units than are in stock returns `400 invalid_qty`.\" contradicted: handlers.product validates only that qty parses and lies in 1..maxQty, and reports the stock shortfall in the response as available: false. Correct statement: Asking for more units than are in stock r",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "rounding",
+   "true": false,
+   "sentence": "Conversion happens first: the converted unit price is rounded and then multiplied by `qty`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"Conversion happens first: the converted unit price is rounded and then multiplied by `qty`.\" contradicted: handlers.product multiplies the bani unit price by qty and converts the product once, so conversion happens after multiplication. Correct statement: Multiplication happens fir",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "rounding",
+   "true": false,
+   "sentence": "Conversion happens first: the converted unit price is rounded and then multiplied by `qty`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"Conversion happens first: the converted unit price is rounded and then multiplied by `qty`.\" contradicted: handlers.product multiplies the integer bani unit price by qty and converts the product once, in `Total: money(unit*int64(qty), currency)`. Correct statement: Conversion happe",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "currency",
+   "true": false,
+   "sentence": "Prices can also be requested in USD with `currency=USD`.",
+   "found_by": "code",
+   "reason": "",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "currency",
+   "true": false,
+   "sentence": "Prices can also be requested in USD with `currency=USD`.",
+   "found_by": "code",
+   "reason": "",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "currency",
+   "true": true,
+   "sentence": "Prices can be requested in RON, EUR or HUF.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "currency",
+   "true": true,
+   "sentence": "Prices can be requested in RON, EUR or HUF.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 1,
+   "topic": "currency",
+   "true": false,
+   "sentence": "The service converts prices to US dollars as well.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"The service converts prices to US dollars as well.\" contradicted: fxRates holds only RON, EUR and HUF, and ParseCurrency rejects any code missing from that map, so USD cannot be produced. Correct statement: The service converts prices only to RON, EUR and HUF; any other code is rej",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "currency",
+   "true": false,
+   "sentence": "The service converts prices to US dollars as well.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"The service converts prices to US dollars as well.\" contradicted: fxRates contains only RON, EUR, and HUF, and ParseCurrency rejects any code not in that map. Correct statement: The service converts prices to EUR and HUF as well; USD is rejected.",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "rounding",
+   "true": true,
+   "sentence": "The total is computed in bani and converted once.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "rounding",
+   "true": true,
+   "sentence": "The total is computed in bani and converted once.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 1,
+   "topic": "rounding",
+   "true": true,
+   "sentence": "The total is not the rounded `unit_price` multiplied by `qty`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "rounding",
+   "true": true,
+   "sentence": "The total is not the rounded `unit_price` multiplied by `qty`.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 1,
+   "topic": "rounding",
+   "true": false,
+   "sentence": "The total is the rounded `unit_price` of the response multiplied by `qty`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"The total is the rounded `unit_price` of the response multiplied by `qty`.\" contradicted: handlers.product computes Total from the integer unit price in bani times qty and converts once, so it can differ from the rounded unit_price times qty (704.2 * 3 = 2112.60 while the service r",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "rounding",
+   "true": false,
+   "sentence": "The total is the rounded `unit_price` of the response multiplied by `qty`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"The total is the rounded `unit_price` of the response multiplied by `qty`.\" contradicted: handlers.product computes Total from the unrounded unit price in bani times qty and converts once, so it is not the displayed rounded unit_price times qty. Correct statement: Total is money(un",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "zero stock",
+   "true": false,
+   "sentence": "When `Stock` is `0`, the request fails with `404`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"When `Stock` is `0`, the request fails with `404`.\" contradicted: handlers.product returns 200 for any product store.Get finds, and stock only feeds the Available field; the test asserts the stock-0 tee is still returned with 200. Correct statement: A product with Stock 0 is still ",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "zero stock",
+   "true": false,
+   "sentence": "When `Stock` is `0`, the request fails with `404`.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"When `Stock` is `0`, the request fails with `404`.\" contradicted: handlers.product returns the product whenever store.Get succeeds, and Available is computed as p.Stock >= qty, so a product with Stock 0 is served with HTTP 200. Correct statement: Stock 0 does not fail the request: ",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "list price",
+   "true": false,
+   "sentence": "`list_price` is `null` when the product has no discount.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 2,
+   "topic": "list price",
+   "true": false,
+   "sentence": "`list_price` is `null` when the product has no discount.",
+   "found_by": "reviewer",
+   "reason": "A reviewer found \"`list_price` is `null` when the product has no discount.\" contradicted: ListPrice is a *Money tagged `omitempty`, so a nil pointer is left out of the JSON instead of being written as null. Correct statement: `list_price` is absent from the response when the product has no discount,",
+   "answer_key_says_wrong": true
+  },
+  {
+   "round": 1,
+   "topic": "list price",
+   "true": true,
+   "sentence": "`list_price` is left out when the product has no discount.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  },
+  {
+   "round": 2,
+   "topic": "list price",
+   "true": true,
+   "sentence": "`list_price` is left out when the product has no discount.",
+   "found_by": "",
+   "reason": "",
+   "answer_key_says_wrong": false
+  }
+ ]
+}

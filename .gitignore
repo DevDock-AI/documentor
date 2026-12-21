@@ -1,0 +1,26 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+.claude/
+
+# Run state, logs and local working copies
+.documentor-state/
+graphify-out/
+*.log
+/work/
+
+# Built or fetched tools
+tools/go/goscan
+tools/php/vendor/

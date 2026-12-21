@@ -1,0 +1,13 @@
+{
+    "name": "documentor/phpscan",
+    "require": {
+        "nikic/php-parser": "^5.10",
+        "zircote/swagger-php": "^7.15",
+        "doctrine/annotations": "^2.0"
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
+        }
+    }
+}
